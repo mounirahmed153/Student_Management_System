@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Image as Cover</title>
+    <style>
+        /* Internal CSS */
+        .container1 {
+            width: 100%; /* Full width of the parent container */
+            height: 100vh; /* Full viewport height */
+            
+            /* Set the background image */
+            background-image: url('https://cdn.pixabay.com/photo/2017/09/26/04/28/classroom-2787754_640.jpg');
+            
+            /* Make the background image cover the entire container */
+            background-size: cover;
+            
+            /* Center the background image */
+            background-position: center;
+            
+            /* Prevent background repetition */
+            background-repeat: no-repeat;
+            
+            /* Flexbox for centering content */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Style for the login card container */
+        .login-card, .signup-card {
+            background-color: rgba(255, 255, 255, 0.7); /* Semi-transparent white */
+            border-radius: 8px;
+            width: 300px;
+            padding: 30px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+            display: none; /* Initially hide both login and signup forms */
+        }
+
+        .login-card h2, .signup-card h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        .login-card button, .signup-card button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .login-card button:hover, .signup-card button:hover {
+            background-color: #45a049;
+        }
+
+        .login-card p, .signup-card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .switch-form {
+            color: #007bff;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Style for the navigation bar */
+        .navbar {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .navbar a:hover {
+            background-color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar with Signup Links -->
+    <div class="navbar">
+        <a href="javascript:void(0)" onclick="showLoginForm('admin')">Admin Login</a>
+        <a href="javascript:void(0)" onclick="showSignupForm('admin')">Admin Signup</a>
+    </div>
+
+    <div class="container1">
+        <!-- Admin Login Card -->
+        <div class="login-card" id="admin-login-card">
+            <h2>Admin Login</h2>
+            <form action="/admin-login" method="POST">
+                <div class="form-group">
+                    <label for="admin-username">Username</label>
+                    <input type="text" id="admin-username" name="admin-username" placeholder="Enter admin username" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" name="admin-password" placeholder="Enter admin password" required>
+                </div>
+                <button type="submit">Login as Admin</button>
+            </form>
+            <p>Already have an account? <span class="switch-form" onclick="showSignupForm('admin')">Switch to Admin Signup</span></p>
+        </div>
+
+        <!-- Admin Signup Card -->
+        <div class="signup-card" id="admin-signup-card">
+            <h2>Admin Signup</h2>
+            <form action="/admin-signup" method="POST">
+                <div class="form-group">
+                    <label for="admin-username">Username</label>
+                    <input type="text" id="admin-username" name="admin-username" placeholder="Enter admin username" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-email">Email</label>
+                    <input type="email" id="admin-email" name="admin-email" placeholder="Enter admin email" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" name="admin-password" placeholder="Enter admin password" required>
+                </div>
+                <button type="submit">Signup as Admin</button>
+            </form>
+            <p>Already have an account? <span class="switch-form" onclick="showLoginForm('admin')">Switch to Admin Login</span></p>
+        </div>
+    </div>
+
+    <script>
+        // Function to show the Login forms
+        function showLoginForm(userType) {
+            // Hide both signup cards
+            document.getElementById('admin-signup-card').style.display = 'none';
+            
+            // Show the respective login card
+            if (userType === 'admin') {
+                document.getElementById('admin-login-card').style.display = 'block';
+            }
+        }
+
+        // Function to show the Signup forms
+        function showSignupForm(userType) {
+            // Hide both login cards
+            document.getElementById('admin-login-card').style.display = 'none';
+            
+            // Show the respective signup card
+            if (userType === 'admin') {
+                document.getElementById('admin-signup-card').style.display = 'block';
+            }
+        }
+
+        // Default action to show the login cards initially
+        showLoginForm('admin');
+    </script>
+</body>
+</html>

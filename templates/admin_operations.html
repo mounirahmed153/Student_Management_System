@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management</title>
+    <style>
+        /* Set the background image for the whole page */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-image: url('https://cdn.pixabay.com/photo/2016/09/28/04/35/classroom-1699745_1280.jpg');
+            background-size: cover; /* Make the image cover the entire screen */
+            background-position: center; /* Center the image */
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        /* Container for the button panels */
+        .button-panel-left, .button-panel-right {
+            position: absolute;
+            top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Position the left button panel (Add Student, Delete Student) */
+        .button-panel-left {
+            left: 20px;
+        }
+
+        /* Position the right button panel (Update Student, View Student) */
+        .button-panel-right {
+            right: 20px;
+        }
+
+        /* Style for the buttons */
+        .button-panel button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Button hover effect */
+        .button-panel button:hover {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        /* Heading style */
+        h1 {
+            color: white;
+            font-size: 30px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Style for the student form card */
+        .form-card {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 8px;
+            width: 400px;
+            display: none; /* Initially hide the form */
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Form inputs */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        /* Submit button */
+        .form-card button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .form-card button:hover {
+            background-color: #45a049;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 300px;
+            text-align: center;
+        }
+
+        .modal button {
+            padding: 10px 20px;
+            margin: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .modal button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <!-- Main content with a heading -->
+    <h1>Welcome to the Student Management System</h1>
+
+    <!-- Left button panel for Add Student and Delete Student -->
+    <div class="button-panel-left">
+        <button onclick="showForm('add-student-form')">Add Student</button>
+        <button onclick="showForm('delete-student-form')">Delete Student</button>
+    </div>
+
+    <!-- Right button panel for Update Student and View Student -->
+    <div class="button-panel-right">
+        <button onclick="showViewOptions()">View Student</button>
+        <button onclick="showForm('update-student-form')">Update Student</button>
+    </div>
+
+    {% if request.args.get('message') %}
+    <div class="message">
+        {{ request.args.get('message') }}
+    </div>
+    {% endif %}
+
+    <!-- Add Student Form -->
+    <div class="form-card" id="add-student-form">
+        <h2>Add Student</h2>
+        <form method="POST" action="/add-student">
+            <div class="form-group">
+                <label for="student-name">Name</label>
+                <input type="text" id="student-name" name="student-name" placeholder="Enter student name" required>
+            </div>
+            <div class="form-group">
+                <label for="student-roll">Roll Number</label>
+                <input type="text" id="student-roll" name="student-roll" placeholder="Enter roll number" required>
+            </div>
+            <div class="form-group">
+                <label for="student-class">Class</label>
+                <input type="text" id="student-class" name="student-class" placeholder="Enter class" required>
+            </div>
+            <div class="form-group">
+                <label for="student-section">Section</label>
+                <input type="text" id="student-section" name="student-section" placeholder="Enter section" required>
+            </div>
+            <div class="form-group">
+                <label for="student-blood-group">Blood Group</label>
+                <input type="text" id="student-blood-group" name="student-blood-group" placeholder="Enter blood group" required>
+            </div>
+            <div class="form-group">
+                <label for="student-height">Height (in cm)</label>
+                <input type="text" id="student-height" name="student-height" placeholder="Enter height" required>
+            </div>
+            <div class="form-group">
+                <label for="student-weight">Weight (in kg)</label>
+                <input type="text" id="student-weight" name="student-weight" placeholder="Enter weight" required>
+            </div>
+            <button type="submit">Add Student</button>
+        </form>
+    </div>
+
+    <!-- Delete Student Form -->
+    <div class="form-card" id="delete-student-form">
+        <h2>Delete Student</h2>
+        <form method="POST" action="/delete-student">
+            <div class="form-group">
+                <label for="student-roll-delete">Roll Number</label>
+                <input type="text" id="student-roll-delete" name="student-roll-delete" placeholder="Enter student roll number" required>
+            </div>
+            <button type="submit">Delete Student</button>
+        </form>
+    </div>
+
+    <!-- Update Student Form (for updating weight) -->
+    <div class="form-card" id="update-student-form">
+        <h2>Update Student Weight</h2>
+        <form method="POST" action="/update-weight">
+            <div class="form-group">
+                <label for="student-roll-update">Roll Number</label>
+                <input type="text" id="student-roll-update" name="student-roll-update" placeholder="Enter roll number" required>
+            </div>
+            <div class="form-group">
+                <label for="student-weight-update">New Weight (in kg)</label>
+                <input type="text" id="student-weight-update" name="student-weight-update" placeholder="Enter new weight" required>
+            </div>
+            <button type="submit">Update Weight</button>
+        </form>
+    </div>
+
+    <!-- Modal for View Student options -->
+    <div id="view-modal" class="modal">
+        <div class="modal-content">
+            <h2>Choose View Option</h2>
+            <!-- Form to View Student by Roll Number -->
+            <form id="view-student-form" method="GET" action="/view-student-detail">
+                <div class="form-group">
+                    <label for="student-roll-view">Enter Roll Number:</label>
+                    <input type="text" id="student-roll-view" name="id" placeholder="Enter roll number" required>
+                </div>
+                <button type="submit">View Student</button>
+            </form>
+
+            <!-- Button to View All Students -->
+            <form method="GET" action="/view-all-students">
+                <button type="submit">View All Students</button>
+            </form>
+
+            <button onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        // Function to show the corresponding form
+        function showForm(formId) {
+            // Hide all forms
+            const forms = document.querySelectorAll('.form-card');
+            forms.forEach(form => form.style.display = 'none');
+
+            // Show the selected form
+            const formToShow = document.getElementById(formId);
+            formToShow.style.display = formToShow.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Function to display the "View Student" options modal
+        function showViewOptions() {
+            document.getElementById('view-modal').style.display = 'flex';
+        }
+
+        // Function to close the modal
+        function closeModal() {
+            document.getElementById('view-modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

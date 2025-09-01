@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0-alpha1/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="mt-5">Student Details</h1>
+        
+        <div class="card mt-3">
+            <div class="card-body">
+                <h4 class="card-title">Student Roll No: {{ student.student_roll_no }}</h4>
+                <p><strong>Name:</strong> {{ student.student_name }}</p>
+                <p><strong>Class:</strong> {{ student.student_class }}</p>
+                <p><strong>Section:</strong> {{ student.student_section }}</p>
+                <p><strong>Blood Group:</strong> {{ student.student_blood_group }}</p>
+                <p><strong>Height:</strong> {{ student.student_heigth }}</p>
+                <p><strong>Weight:</strong> {{ student.student_weight }}</p>
+            </div>
+        </div>
+
+        <a href="/" class="btn btn-primary mt-3">Back to Home</a>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0-alpha1/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
